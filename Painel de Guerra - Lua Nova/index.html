@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Painel de Guerra - Lua Nova</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Spectral:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="lock-screen">
+        <div class="lock-content">
+            <h2 style="font-family: 'Cinzel'; color: var(--gold); margin: 0;">LUA NOVA</h2>
+            <p style="color: #666; font-size: 0.7rem; margin-bottom: 20px;">CONTROLE DE GUERRA</p>
+            <button class="btn-unlock" onclick="askPassword('mestre')">👁️ MESTRE</button>
+            <button class="btn-unlock" onclick="askPassword('blue')">🔵 TIME AZUL</button>
+            <button class="btn-unlock" onclick="askPassword('red')">🔴 TIME VERMELHO</button>
+        </div>
+    </div>
+
+    <div id="game-content">
+        <button class="btn-exit" onclick="location.reload()">🔒</button>
+        
+        <div class="top-section">
+            <h3 style="font-family: 'Cinzel'; text-align: center; margin: 0 0 10px 0;">MAPA TÁTICO</h3>
+            <div class="map-frame"><img src="assets/lua_nova.webp" alt="Mapa"></div>
+        </div>
+
+        <main class="battle-grid" id="main-grid">
+            <section class="team-column" id="col-blue">
+                <h2 style="font-family: 'Cinzel'; color: var(--blue-greek); text-align: center; font-size: 1.2rem;">AZUL</h2>
+                <div class="npc-grid" id="blue-grid"></div>
+            </section>
+            <section class="team-column" id="col-red">
+                <h2 style="font-family: 'Cinzel'; color: var(--red-greek); text-align: center; font-size: 1.2rem;">VERMELHO</h2>
+                <div class="npc-grid" id="red-grid"></div>
+            </section>
+        </main>
+    </div>
+
+    <footer> Filhos do destino&Filhos do destino & Geovanna Nunes &copy; 2026</footer>
+    <script src="script.js"></script>
+</body>
+</html>

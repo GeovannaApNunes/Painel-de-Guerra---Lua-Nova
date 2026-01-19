@@ -1,0 +1,176 @@
+ :root {
+            --ancient-bg: #f4e4bc;
+            --gold: #b8860b;
+            --blue-greek: #1a478a;
+            --red-greek: #8b0000;
+            --dark-text: #2c2416;
+            --pink-afrodite: #d473d4;
+        }
+
+        /* CONFIGURAÇÃO PARA DISPOSITIVOS MÓVEIS */
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            background-color: #000;
+            margin: 0;
+            padding: 5px;
+            font-family: 'Spectral', serif;
+            overscroll-behavior: none; /* Evita o "puxar para atualizar" no Android */
+        }
+
+        /* TELA DE LOGIN ADAPTADA */
+        #lock-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #000;
+            display: flex; justify-content: center; align-items: center;
+            z-index: 10000;
+        }
+
+        .lock-content {
+            width: 85%;
+            max-width: 320px;
+            border: 2px solid var(--gold);
+            padding: 25px;
+            background: rgba(10, 10, 10, 0.95);
+            text-align: center;
+        }
+
+        .btn-unlock {
+            font-family: 'Cinzel', serif;
+            padding: 18px;
+            margin: 8px 0;
+            border: 1px solid var(--gold);
+            background: transparent;
+            color: var(--gold);
+            width: 100%;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+        }
+
+        /* LAYOUT PRINCIPAL */
+        #game-content { display: none; }
+        body.unlocked { background-color: #1a1a1a; overflow-x: hidden; }
+
+        .top-section {
+            background: var(--ancient-bg);
+            border: 4px double var(--gold);
+            padding: 10px;
+            margin-bottom: 15px;
+        }
+
+        .map-frame img { width: 100%; height: auto; border: 1px solid var(--gold); }
+
+        /* GRID DE COMBATE RESPONSIVO */
+        .battle-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 100%;
+        }
+
+        /* Ajuste para tablets ou telas maiores */
+        @media (min-width: 1024px) {
+            .battle-grid { flex-direction: row; }
+            .team-column { width: 50%; }
+        }
+
+        .team-column {
+            background: var(--ancient-bg);
+            padding: 10px;
+            border: 2px solid var(--gold);
+        }
+
+        .npc-grid {
+            display: grid;
+            grid-template-columns: 1fr; /* Força 1 coluna em celulares como iPhone SE */
+            gap: 12px;
+        }
+
+        @media (min-width: 600px) {
+            .npc-grid { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+        }
+
+        /* CARD OTIMIZADO PARA TOQUE */
+        .npc-card {
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid var(--gold);
+            padding: 12px;
+            position: relative;
+            box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .st-max-label {
+            position: absolute;
+            top: 4px; right: 8px;
+            font-size: 0.6rem; color: #777; font-weight: bold;
+        }
+
+        .npc-header { display: flex; align-items: center; gap: 10px; }
+
+        .npc-img-container {
+            width: 65px; height: 65px;
+            border: 2px solid var(--gold);
+            border-radius: 6px;
+            overflow: hidden; flex-shrink: 0;
+        }
+        .npc-img-container img { width: 100%; height: 100%; object-fit: cover; }
+
+        .npc-name { font-family: 'Cinzel'; font-size: 1rem; color: var(--dark-text); }
+        .house-label { font-size: 0.65rem; font-weight: bold; color: var(--red-greek); display: block; }
+
+        /* CONTROLES DE STAMINA LARGOS PARA O DEDO */
+        .stamina-ui {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0,0,0,0.06);
+            margin: 10px 0;
+            padding: 5px 15px;
+            border-radius: 30px;
+        }
+
+        .st-value { font-family: 'Cinzel'; font-size: 1.4rem; font-weight: bold; }
+
+        .btn-st {
+            background: var(--dark-text);
+            color: #fff;
+            border: none;
+            width: 44px; /* Tamanho ideal para toque segundo o Google */
+            height: 44px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+        }
+
+        .ability-box { border-top: 1px solid rgba(0,0,0,0.1); padding-top: 8px; }
+        .abi-title { font-size: 0.75rem; font-weight: bold; color: var(--gold); text-transform: uppercase; }
+        .abi-desc { font-size: 0.75rem; line-height: 1.2; margin-top: 2px; }
+
+        /* STATUS MORTO/PARALISADO */
+        .paralyzed { filter: grayscale(1); opacity: 0.5; }
+        .btn-respawn {
+            display: none; background: var(--gold); color: #fff; border: none;
+            padding: 12px; font-family: 'Cinzel'; width: 100%; margin-top: 10px;
+        }
+        .paralyzed .btn-respawn { display: block; }
+        .paralyzed .stamina-ui, .paralyzed .ability-box { display: none; }
+
+        .afrodite-text { color: var(--pink-afrodite) !important; }
+        .hidden { display: none !important; }
+        
+        /* BOTÃO SAIR */
+        .btn-exit {
+            position: fixed; bottom: 15px; right: 15px;
+            background: #000; color: var(--gold); border: 1px solid var(--gold);
+            padding: 12px; border-radius: 50%; width: 50px; height: 50px;
+            z-index: 999; display: flex; justify-content: center; align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+
+footer {
+            text-align: center;
+            padding: 10px;
+            font-size: 0.9rem;
+            color: white;
+            margin-top: 15px;
+        }
